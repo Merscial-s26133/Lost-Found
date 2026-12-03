@@ -29,6 +29,7 @@ create table if not exists public.reports (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   campus_id uuid references public.campuses(id) on delete cascade,
+  report_type text not null default 'lost' check (report_type in ('lost', 'found')),
   title text not null check (char_length(title) between 1 and 120),
   body text not null check (char_length(body) between 1 and 3000),
   latitude double precision,

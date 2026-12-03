@@ -127,6 +127,7 @@ reportForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = new FormData(reportForm);
   const payload = {
+    report_type: String(form.get("report_type")),
     title: String(form.get("title")),
     body: String(form.get("body"))
   };
@@ -175,7 +176,7 @@ function renderReports(reports) {
     const card = document.createElement("article");
     card.className = "message-card";
     const title = document.createElement("h3");
-    title.textContent = report.title;
+    title.textContent = `${report.report_type === "found" ? "Found" : "Lost"}: ${report.title}`;
     const body = document.createElement("p");
     body.textContent = report.body;
     const meta = document.createElement("div");

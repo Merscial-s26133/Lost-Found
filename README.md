@@ -1,6 +1,6 @@
 # Campus Lost & Found
 
-A responsive, location-aware classroom message board for approved campus
+A responsive, location-aware Lost & Found board for approved campus
 members. It uses Supabase Auth/PostgreSQL, Node.js/Express, HTML/CSS/JavaScript,
 Render, and optional server-only OpenAI integration.
 

@@ -26,6 +26,19 @@ intended for browser use.
 Apply the migration, disable public signup, configure approved users, and verify
 RLS. Confirm HTTPS for the deployed application.
 
+### Supabase SQL setup
+
+1. Open Supabase SQL Editor.
+2. Run `supabase/migrations/001_initial_schema.sql`.
+3. Confirm no errors and verify the new `campuses`, `profiles`,
+   `invitation_codes`, and `reports` tables.
+4. In Authentication, disable public sign-up.
+5. Create two test users in Authentication > Users.
+6. In Table Editor, open `profiles` and set `approved = true` for both test users.
+7. Configure any custom SMTP provider only if email delivery is required.
+
+Do not send passwords or secret keys in chat or commit them to Git.
+
 ## Verification
 
 Open the deployed health URL and main page. Sign in with two approved test

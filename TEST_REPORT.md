@@ -31,3 +31,4 @@ Actual local evidence:
 - `npm run check`: server and browser JavaScript syntax checks passed.
 - `GET http://localhost:3000/api/health`: HTTP 200, `{"ok":true}`.
 - `GET http://localhost:3000/`: HTTP 200 and the main HTML page was returned.
+- Lost/found report type, item title, details, optional location, and ownership-delete UI are present in source; live browser validation remains pending.

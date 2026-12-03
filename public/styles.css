@@ -51,7 +51,7 @@ body {
   gap: .65rem;
 }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   border: 1px solid #aab6c2;
   border-radius: 8px;

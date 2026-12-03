@@ -74,7 +74,7 @@ app.get("/api/config", (_req, res) => {
 app.get("/api/reports", requireApprovedUser, async (req, res) => {
   const { data, error } = await req.db
     .from("reports")
-    .select("id, user_id, title, body, latitude, longitude, created_at")
+    .select("id, user_id, report_type, title, body, latitude, longitude, created_at")
     .eq("hidden", false)
     .order("created_at", { ascending: false });
   if (error) return res.status(500).json({ error: "Could not load reports" });
@@ -86,11 +86,15 @@ app.post("/api/invitations/redeem", requireApprovedUser, async (req, res) => {
 });
 
 app.post("/api/reports", requireApprovedUser, async (req, res) => {
+  const reportType = typeof req.body.report_type === "string" ? req.body.report_type : "";
   const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
   const body = typeof req.body.body === "string" ? req.body.body.trim() : "";
   const latitude = req.body.latitude;
   const longitude = req.body.longitude;
 
+  if (!["lost", "found"].includes(reportType)) {
+    return res.status(400).json({ error: "Report type must be lost or found" });
+  }
   if (!title || title.length > 120) {
     return res.status(400).json({ error: "Title is required and must be 120 characters or fewer" });
   }
@@ -113,12 +117,13 @@ app.post("/api/reports", requireApprovedUser, async (req, res) => {
     .from("reports")
     .insert({
       user_id: req.user.id,
+      report_type: reportType,
       title,
       body,
       latitude: location?.latitude ?? null,
       longitude: location?.longitude ?? null
     })
-    .select("id, user_id, title, body, latitude, longitude, created_at")
+    .select("id, user_id, report_type, title, body, latitude, longitude, created_at")
     .single();
 
   if (error) return res.status(500).json({ error: "Could not create report" });

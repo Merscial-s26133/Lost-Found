@@ -10,7 +10,7 @@
   <header class="site-header">
     <div>
       <p class="eyebrow">Campus community</p>
-      <h1>Lost &amp; Found</h1>
+      <h1>Campus Lost &amp; Found</h1>
     </div>
     <button id="auth-button" class="button secondary" type="button">Sign in</button>
   </header>
@@ -31,11 +31,16 @@
     </section>
 
     <section id="composer" class="panel" hidden>
-      <h2>Post a message</h2>
+      <h2>Post a lost or found report</h2>
       <form id="report-form">
-        <label for="title">Title</label>
+        <label for="report-type">Report type</label>
+        <select id="report-type" name="report_type" required>
+          <option value="lost">I lost an item</option>
+          <option value="found">I found an item</option>
+        </select>
+        <label for="title">Item title</label>
         <input id="title" name="title" maxlength="120" required>
-        <label for="body">Message</label>
+        <label for="body">Details</label>
         <textarea id="body" name="body" maxlength="3000" rows="5" required></textarea>
         <label class="checkbox">
           <input id="include-location" type="checkbox">
@@ -48,7 +53,7 @@
 
     <section>
       <div class="section-heading">
-        <h2>Shared messages</h2>
+        <h2>Shared reports</h2>
         <button id="refresh-button" class="button secondary" type="button">Refresh</button>
       </div>
       <div id="messages" class="messages" aria-live="polite"></div>
