@@ -2,6 +2,8 @@
 
 ## Render web service
 
+The repository also includes `render.yaml` for Blueprint deployment.
+
 - Runtime: Node
 - Build command: `npm install`
 - Start command: `npm start`
