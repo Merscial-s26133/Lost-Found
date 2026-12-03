@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost & Found</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Campus community</p>
+      <h1>Lost &amp; Found</h1>
+    </div>
+    <button id="auth-button" class="button secondary" type="button">Sign in</button>
+  </header>
+
+  <main class="layout">
+    <section id="auth-panel" class="panel auth-panel" hidden>
+      <div>
+        <h2>Approved member sign in</h2>
+        <p>Use the account provisioned in Supabase.</p>
+      </div>
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="composer" class="panel" hidden>
+      <h2>Post a message</h2>
+      <form id="report-form">
+        <label for="title">Title</label>
+        <input id="title" name="title" maxlength="120" required>
+        <label for="body">Message</label>
+        <textarea id="body" name="body" maxlength="3000" rows="5" required></textarea>
+        <label class="checkbox">
+          <input id="include-location" type="checkbox">
+          Attach my current location
+        </label>
+        <p id="location-status" class="muted" aria-live="polite"></p>
+        <button class="button" type="submit">Publish</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Shared messages</h2>
+        <button id="refresh-button" class="button secondary" type="button">Refresh</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
