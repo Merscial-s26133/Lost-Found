@@ -7,10 +7,10 @@
   Project                 Campus Lost & Found
   Document                `SPECIFICATION.md`
   Specification phase     P01-P04 --- Specification, Review, and Planning
-  Version                 0.3 --- Approved decisions; plan pending
-  Status                  Approved requirements; implementation plan awaiting approval
+  Version                 0.4 --- Approved authentication amendment
+  Status                  Approved; authentication amendment approved for implementation
   Language                English
-  Implementation status   Not started
+  Implementation status   Core prototype; authentication amendment in progress
 
 > **Review notice:** The unresolved choices below have been resolved in
 > the approved decisions section. Implementation is not authorized until
@@ -933,7 +933,9 @@ appropriate.
 The following previously open decisions have been resolved for this
 project:
 
-- **Campus membership authorization:** Invitation codes.
+- **Campus membership authorization:** Verified Google email whose exact
+  domain matches a configured campus; the campus setup flow is described in
+  Section 19 and supersedes invitation codes.
 - **Campus deployment model:** A shared platform with multiple campus workspaces.
 - **Campus location format:** Coordinates or a map pin.
 - **Image rules:** JPEG, PNG, and WebP; 20 MB per image; maximum five images
@@ -971,9 +973,83 @@ Before implementation, the project owner should review and confirm:
 
 ### Approval Status
 
-**Requirements status: APPROVED FOR PLANNING**
+**Requirements status: APPROVED FOR IMPLEMENTATION**
 
-No code, database, API, or application implementation should begin until
-the project owner explicitly approves this specification.
+The authentication amendment below was explicitly approved with its revised
+implementation plan. Other legacy requirements remain subject to the scope
+described in the approved implementation plan.
+
+------------------------------------------------------------------------
+
+## 19. Approved Authentication and Campus-Onboarding Amendment
+
+This amendment supersedes conflicting account, identity, campus membership,
+and invitation-code requirements above.
+
+### 19.1 Student sign-in and membership
+
+- The sign-in page shall provide distinct **Student sign in / sign up** and
+  **Campus admin** choices.
+- Student users shall authenticate through Google OAuth and must have a
+  verified Google email.
+- A first-time Google sign-in creates the authentication account
+  automatically.
+- A student is approved automatically only when the complete email domain
+  matches a configured campus domain (case-insensitive exact match). Email
+  suffix lookalikes and unverified email addresses shall not be accepted.
+- Authentication remains mandatory. “Automatic” means no manual membership
+  approval after domain verification; it does not mean anonymous access.
+
+### 19.2 Campus administrator and setup
+
+- Public sign-up shall not grant a campus administrator role.
+- A campus administrator shall authenticate with a verified Google email and
+  request campus setup for the exact domain of that email.
+- The platform owner shall receive an email with a generated setup link and
+  may forward that link to the requesting campus administrator.
+- The one-use setup link shall be cryptographically random, stored as a hash,
+  expire after 48 hours, and be bound to the requesting verified Google
+  account.
+- Redeeming the link shall let the requesting administrator enter the
+  university/workplace name, campus name, map coordinates, and optional
+  buildings or areas. Successful redemption creates the campus and assigns
+  its administrator role.
+- Other verified Google users at the exact configured domain shall be
+  automatically approved as members when they sign in.
+
+### 19.3 Profile identity
+
+- The username shall be generated from the email prefix and shall not be
+  editable.
+- The profile photo shall come from Google account metadata, be read-only,
+  and fall back to an initial when Google does not provide a photo.
+- The application shall not provide user settings to change the username or
+  profile photo.
+
+### 19.4 Security and deployment
+
+- Normal database operations shall use the verified user's bearer token and
+  RLS.
+- The Supabase service-role key shall remain server-only and shall be limited
+  to trusted setup-token fulfillment and campus/profile provisioning.
+- Setup-request emails shall use a configured Resend sender. Owner email,
+  Resend API key, service-role key, and other deployment values shall be
+  environment configuration only, never source-controlled.
+- Report reads and writes shall be restricted to the authenticated user's
+  campus.
+
+### 19.5 Acceptance criteria
+
+- The sign-in page presents separate student and campus-administrator paths.
+- Student and campus-administrator access uses verified Google OAuth.
+- Students at a configured exact campus domain are approved automatically;
+  unrelated domains and signed-out requests are denied.
+- A campus administrator cannot obtain the role through public sign-up alone.
+- The campus setup request emails the owner a one-use 48-hour link; a different
+  Google account and a reused or expired link cannot create a campus.
+- A valid campus setup records workplace name, campus name, coordinates,
+  optional buildings, email domain, and campus administrator.
+- The generated email-prefix username and provider photo are read-only.
+- Report access and operations are isolated by campus.
 
 **End of specification.**

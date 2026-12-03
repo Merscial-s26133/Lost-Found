@@ -2,7 +2,7 @@
   "name": "campus-lost-and-found",
   "version": "1.0.0",
   "private": true,
-  "description": "Classroom lost and found message board",
+  "description": "Campus Lost and Found reporting application",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

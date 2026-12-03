@@ -12,21 +12,58 @@
       <p class="eyebrow">Campus community</p>
       <h1>Campus Lost &amp; Found</h1>
     </div>
-    <button id="auth-button" class="button secondary" type="button">Sign in</button>
+    <div id="user-badge" class="user-badge" hidden>
+      <span id="user-avatar" class="user-avatar" aria-hidden="true"></span>
+      <span id="user-name"></span>
+      <button id="auth-button" class="button secondary" type="button">Sign out</button>
+    </div>
   </header>
 
   <main class="layout">
-    <section id="auth-panel" class="panel auth-panel" hidden>
+    <section id="auth-panel" class="panel auth-panel">
       <div>
-        <h2>Approved member sign in</h2>
-        <p>Use the account provisioned in Supabase.</p>
+        <h2>Sign in to your campus</h2>
+        <p>Choose your account type. Student accounts are approved automatically when the verified Google email matches a registered campus domain.</p>
       </div>
-      <form id="auth-form">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="username" required>
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-        <button class="button" type="submit">Sign in</button>
+      <div class="auth-actions">
+        <button id="student-login" class="button" type="button">Student sign in / sign up</button>
+        <button id="admin-login" class="button secondary" type="button">Campus admin</button>
+        <p id="auth-description" class="muted" aria-live="polite">Students can sign in or create an account with their university Google account.</p>
+        <button id="google-login" class="button google-button" type="button">Continue with Google</button>
+      </div>
+    </section>
+
+    <section id="campus-request-panel" class="panel" hidden>
+      <h2>Request campus setup</h2>
+      <p>A one-use setup link will be emailed to the platform owner to forward to you. You must finish setup with this same verified Google account.</p>
+      <form id="campus-request-form">
+        <label for="email-domain">University email domain</label>
+        <input id="email-domain" name="email_domain" required readonly>
+        <button class="button" type="submit">Request setup link</button>
+      </form>
+    </section>
+
+    <section id="campus-setup-panel" class="panel" hidden>
+      <h2>Set up your campus</h2>
+      <p>Your campus admin role will be activated when this one-use setup link is redeemed.</p>
+      <form id="campus-setup-form">
+        <label for="workplace-name">University or workplace name</label>
+        <input id="workplace-name" name="workplace_name" maxlength="120" required>
+        <label for="campus-name">Campus name</label>
+        <input id="campus-name" name="campus_name" maxlength="120" required>
+        <div class="coordinate-fields">
+          <div>
+            <label for="campus-latitude">Latitude</label>
+            <input id="campus-latitude" name="latitude" type="number" min="-90" max="90" step="any" required>
+          </div>
+          <div>
+            <label for="campus-longitude">Longitude</label>
+            <input id="campus-longitude" name="longitude" type="number" min="-180" max="180" step="any" required>
+          </div>
+        </div>
+        <label for="campus-buildings">Buildings or areas (optional, one per line)</label>
+        <textarea id="campus-buildings" name="buildings" rows="4"></textarea>
+        <button class="button" type="submit">Create campus</button>
       </form>
     </section>
 
@@ -51,7 +88,7 @@
       </form>
     </section>
 
-    <section>
+    <section id="reports-panel" hidden>
       <div class="section-heading">
         <h2>Shared reports</h2>
         <button id="refresh-button" class="button secondary" type="button">Refresh</button>

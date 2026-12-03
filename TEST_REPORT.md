@@ -25,6 +25,29 @@ Status values:
 
 Optional AI has intentionally not been implemented or tested.
 
+## Authentication amendment
+
+The Google OAuth, campus membership, and one-use setup-link integration has
+not been tested against live Supabase, Google OAuth, or Resend credentials.
+Do not treat the older deployment evidence below as evidence that this
+authentication amendment is deployed.
+
+Automated evidence after the authentication changes:
+
+- `npm test`: 7 passed, 0 failed.
+- `npm run check`: server and browser JavaScript syntax checks passed.
+- Covered exact-domain matching, verified Google identity checks, and
+  authentication required for campus setup endpoints, plus signed-out page
+  gating and separate student/admin entry points.
+- Local browser at `http://localhost:3001/` showed the student/admin choices,
+  hid reports and sign-out while signed out, and showed the expected
+  “Supabase is not configured” notice because local credentials are absent.
+
+Still Not Tested: migration 002 on the live Supabase project, real OAuth
+callback, email delivery, setup-link expiry/reuse/wrong-account rejection,
+automatic student approval, immutable photo/name, and deployed campus
+isolation.
+
 Actual local evidence:
 
 - `npm test`: 3 passed, 0 failed.

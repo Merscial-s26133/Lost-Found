@@ -11,3 +11,13 @@ services:
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: CAMPUS_APPROVAL_EMAIL
+        sync: false
+      - key: APP_BASE_URL
+        value: https://campus-lost-found-7df9.onrender.com

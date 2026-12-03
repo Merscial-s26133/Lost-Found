@@ -36,3 +36,19 @@
   core plan.
 
 No acceptance result is fabricated. Specification changes require approval.
+
+## Authentication revision (approved; implementation not yet deployed)
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Separate student and campus-admin entry options | Passed | Present in `public/index.html`; syntax check passes |
+| Google OAuth login/sign-up flow | Not Tested | Requires live Supabase Google provider and OAuth configuration |
+| Membership only for a verified exact-domain Google email | Passed | Server helper tests exact domain and verified provider; DB integration not run |
+| Campus admin setup link emailed to owner | Not Tested | Requires Resend and server-only Render variables |
+| Setup link bound to account, hashed, expiring, and one-use | Not Tested | SQL RPC implemented; requires migration 002 on Supabase |
+| Campus name, workplace, coordinates, optional buildings | Passed | UI and validated API payload implemented; live DB not tested |
+| Email-prefix name and non-editable Google image | Passed | Profile migration/trigger and UI are implemented; live OAuth not tested |
+| Reports restricted to the matching campus | Passed | API filtering and migration RLS policy implemented; live RLS not tested |
+
+The deployed service remains on its previously verified configuration until
+migration 002 and the amended code are applied and Render is redeployed.
