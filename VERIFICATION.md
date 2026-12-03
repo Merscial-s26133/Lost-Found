@@ -28,7 +28,7 @@
 ## Missing or deferred
 
 - Live Supabase configuration and test users.
-- Live browser and smartphone evidence.
+- Live authenticated browser and smartphone evidence.
 - Optional AI translation and summary.
 - External deployment URL.
 - Full lost/found reporting, claims, and administration features from the
