@@ -32,3 +32,6 @@ Actual local evidence:
 - `GET http://localhost:3000/api/health`: HTTP 200, `{"ok":true}`.
 - `GET http://localhost:3000/`: HTTP 200 and the main HTML page was returned.
 - Lost/found report type, item title, details, optional location, and ownership-delete UI are present in source; live browser validation remains pending.
+- Deployed health: `https://campus-lost-found-7df9.onrender.com/api/health` returned HTTP 200 and `{"ok":true}`.
+- Deployed main page: `https://campus-lost-found-7df9.onrender.com/` returned the Lost & Found sign-in/report UI.
+- Deployed signed-out report API: `/api/reports` returned HTTP 401, `Sign in required`.

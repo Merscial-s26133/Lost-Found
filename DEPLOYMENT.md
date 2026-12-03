@@ -20,6 +20,9 @@ Configure these names in Render, with values from Supabase:
 - `PORT` (optional; Render commonly injects this)
 - `OPENAI_API_KEY` (optional; omit to disable AI)
 
+`SUPABASE_URL` must use the project API format
+`https://<project-reference>.supabase.co`, not the Supabase Dashboard URL.
+
 Do not add service-role credentials to frontend or Render environment values
 intended for browser use.
 

@@ -18,6 +18,12 @@ function configuredSupabase() {
   if (!supabaseUrl || !supabaseAnonKey) {
     return null;
   }
+  try {
+    const hostname = new URL(supabaseUrl).hostname;
+    if (!hostname.endsWith(".supabase.co")) return null;
+  } catch {
+    return null;
+  }
   return { supabaseUrl, supabaseAnonKey };
 }
 
