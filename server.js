@@ -1,5 +1,9 @@
 require("dotenv").config();
 
+if (require.main === module) {
+  console.log(`Starting Lost & Found with Node ${process.version}`);
+}
+
 const path = require("path");
 const crypto = require("node:crypto");
 const express = require("express");
@@ -433,8 +437,13 @@ app.get("*", (_req, res) => {
 });
 
 if (require.main === module) {
-  app.listen(port, "0.0.0.0", () => {
+  console.log(`Binding HTTP server to 0.0.0.0:${port}`);
+  const server = app.listen(port, "0.0.0.0", () => {
     console.log(`Lost & Found listening on port ${port}`);
+  });
+  server.on("error", (error) => {
+    console.error(`Failed to bind HTTP server on port ${port}: ${error.message}`);
+    process.exitCode = 1;
   });
 }
 
